@@ -9,3 +9,4 @@ imbalanced-learn
 statsmodels
 python-dotenv
 ipykernel
+pyyaml
