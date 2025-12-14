@@ -301,7 +301,7 @@ def scan(req: ScanRequest):
     )
 
     # 5) Final score (weights)
-    final_score = 0.45 * ml_score + 0.55 * float(genai["genai_score"])
+    final_score = 0.45 * ml_score + 0.55 * float(genai.genai_score)
 
     # score-based verdict
     if final_score >= 75:
@@ -313,9 +313,9 @@ def scan(req: ScanRequest):
 
     # 6) Override (ONLY if NOT trusted)
     if not trusted:
-        if genai["verdict"] == "PHISHING":
+        if genai.verdict == "PHISHING":
             verdict = "PHISHING"
-        elif genai["verdict"] == "SUSPICIOUS" and verdict == "SAFE":
+        elif genai.verdict == "SUSPICIOUS" and verdict == "SAFE":
             verdict = "SUSPICIOUS"
 
     # 7) Response
@@ -324,8 +324,8 @@ def scan(req: ScanRequest):
         verdict=verdict,
         risk_score=round(final_score, 2),
         ml_score=ml_score,
-        genai_score=float(genai["genai_score"]),
-        reasons=(ml_reasons + genai["top_reasons"])[:6],
+        genai_score=float(genai.genai_score),
+        reasons=(ml_reasons + genai.top_reasons)[:6],
         signals={"features": features, "trusted_domain": trusted},
-        genai_summary=genai,
+        genai_summary=genai.model_dump(),
     )
